@@ -2,11 +2,11 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cafe Nonformal</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FAF7F2;--card:#fff;--ink:#35241A;--brand:#5C3A21;--accent:#B46528;--soft:#F3E9DD;--line:#EADFD2;--shadow:0 1px 3px #5c3a2114,0 1px 2px #5c3a210d;--side:96px;--panel:320px;color-scheme:light;scrollbar-gutter:stable}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 Nunito,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif}
 main{padding:14px 14px 180px}header h1{display:none}h1{font-size:20px;margin:0}h2{font-size:18px;margin:16px 0 10px}
 button,input,select,textarea,.file{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:44px;padding:8px 14px;max-width:100%}
 button{min-width:44px;cursor:pointer;transition:transform .1s,background .2s}select,.file{cursor:pointer}button:hover,.file:hover{border-color:var(--accent)}button:active:not(:disabled){transform:scale(.95)}button:disabled{cursor:not-allowed;opacity:.45}
@@ -46,7 +46,7 @@ input[type=search]{width:100%;border-radius:30px;padding-left:20px;box-shadow:va
 .bar{position:fixed;z-index:1;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;min-height:56px;border-radius:30px;padding:8px 22px;box-shadow:0 8px 24px #5c3a2150}
 .order{display:none}.order.show,.sheet{display:block;position:fixed;z-index:5;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;margin:0;background:var(--card);border-radius:28px 28px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .sheet{z-index:6}.shade{position:fixed;inset:0;z-index:4;border:0;border-radius:0;background:#35241a80}.shade:active:not(:disabled){transform:none}
-@media(max-width:699px){body:has(.order.show),body:has(.sheet){overflow:hidden}}
+@media(max-width:767px){body:has(.order.show),body:has(.sheet){overflow:hidden}}
 .sheet label{display:block;margin:8px 0}.sheet label input,.sheet label select{display:block;width:100%}
 .file{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.file input[type=file]{width:100%;border:0;padding:0}
 .badges{display:flex;flex-wrap:wrap;gap:4px}.badges small{background:var(--soft);color:var(--brand);border-radius:20px;padding:2px 10px;font-weight:800}
@@ -57,7 +57,7 @@ input[type=search]{width:100%;border-radius:30px;padding-left:20px;box-shadow:va
 .in{animation:up .25s ease-out}@keyframes up{from{opacity:0;translate:0 40px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}.in{animation:none!important}}
 @media(min-width:600px){.kpi{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:700px){main{margin-left:var(--side);padding:16px 16px 24px}body.kasir main{margin-right:calc(var(--panel) + 12px)}
+@media(min-width:768px){main{margin-left:var(--side);padding:16px 16px 24px}body.kasir main{margin-right:calc(var(--panel) + 12px)}
 .top{margin-top:-16px}.head .logo{display:none}
 .menu{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 #nav{top:0;right:auto;width:var(--side);flex-direction:column;border-radius:0 28px 28px 0;overflow-y:auto;padding:12px 10px}#nav button{flex:none;min-height:60px}
@@ -65,26 +65,43 @@ input[type=search]{width:100%;border-radius:30px;padding-left:20px;box-shadow:va
 .order,.order.show{display:block;position:fixed;top:12px;bottom:12px;right:12px;left:auto;width:var(--panel);max-height:none;overflow-y:auto;border-radius:24px;padding:16px;margin:0;z-index:3;box-shadow:var(--shadow);animation:none}
 .bar,.x,.dim{display:none}
 .sheet{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:440px;border-radius:28px}}
-@media(min-width:1200px){:root{--side:216px;--panel:350px}#nav button{flex-direction:row;justify-content:flex-start;gap:12px;padding:0 18px;font-size:16px;min-height:52px}}
-@media(min-width:700px) and (max-height:500px){.brand{display:none}#nav button{min-height:52px}}
-@media(max-width:699px){
+@media(min-width:1024px){:root{--side:216px;--panel:350px}#nav button{flex-direction:row;justify-content:flex-start;gap:12px;padding:0 18px;font-size:16px;min-height:52px}}
+@media(min-width:768px) and (max-height:500px){.brand{display:none}#nav button{min-height:52px}}
+@media(max-width:767px){
 .head{min-height:40px}.head .logo,.head .logo img{width:40px;height:40px}
 input[type=search]{margin-top:6px}
 .chips{gap:8px;padding:8px 2px 2px}.chips button{width:auto;height:44px;flex-direction:row;gap:6px;padding:0 14px;border-radius:30px;font-size:14px}.chips svg{width:18px;height:18px}
 h2{margin:10px 0 8px}
-.menu{grid-template-columns:minmax(0,1fr);gap:8px}
-.menu .card{display:grid;grid-template-columns:60px minmax(0,1fr);gap:2px 12px;align-content:center;padding:8px;border-radius:18px}
-.menu .card>img,.menu .card>.ph{grid-area:1/1/3/2;width:60px;height:60px;aspect-ratio:1;font-size:24px;border-radius:14px}
-.menu .card>b{grid-area:1/2;line-height:1.25}.menu .desc{display:none}
-.menu .foot{grid-area:2/2;align-items:center;flex-wrap:nowrap}.menu .foot .add{width:56px}
-.menu .opts{grid-column:1/-1;margin-top:6px}
 .order .line{grid-template-columns:44px minmax(0,1fr);margin:10px 0}.order .line>.thumb{width:44px;height:44px}
 }
 .chart{list-style:none;margin:0;padding:0}.chart li{margin:12px 0}.chart li>div:first-child{display:flex;justify-content:space-between;gap:12px;margin-bottom:4px}.chart b{white-space:nowrap}.track{height:14px;border-radius:8px;background:var(--soft);overflow:hidden}.track i{display:block;height:100%;min-width:6px;border-radius:8px}
 #login{max-width:380px;margin:8vh auto;text-align:center}#login .field{text-align:left}#login .logo{display:block;margin:0 auto;width:96px;height:96px}#login .main{width:100%}#nav[hidden]{display:none}
 </style><link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#5C3A21">
-</head><body>
+<meta name="theme-color" content="#54351F">
+<style>
+:root{--color-background:#F7F3EC;--color-surface:#fff;--color-primary:#54351F;--color-secondary:#8B6245;--color-border:#E7DED2;--color-text:#30251D;--color-muted:#6F645A;--color-success:#397B55;--color-danger:#BD5148;
+--bg:var(--color-background);--card:var(--color-surface);--brand:var(--color-primary);--accent:var(--color-secondary);--line:var(--color-border);--ink:var(--color-text);--soft:#F0E8DD;--shadow:none}
+h1,h2,.big,.brand{font-family:'Plus Jakarta Sans',Inter,sans-serif}h1{font-size:24px}h2{font-size:18px}small,.desc{color:var(--color-muted);font-size:12px}
+.price,.big,td{font-variant-numeric:tabular-nums}.price{font-size:16px;font-weight:600}
+button,input,select,textarea,.file{border-radius:10px}button{font-weight:600}.main,[aria-pressed=true],.add{font-weight:700}
+.card{border:1px solid var(--line);border-radius:14px}img,.ph{border-radius:10px}.ph svg{width:34%;height:34%;opacity:.55}
+.open{background:none;color:var(--color-success);padding:0 8px 0 0}
+input[type=search]{border-radius:12px;box-shadow:none}
+.chips{scrollbar-width:none;scroll-behavior:smooth}.chips::-webkit-scrollbar{display:none}.chips button{box-shadow:none;border-color:var(--line);height:44px;width:auto;flex-direction:row;gap:8px;padding:0 16px;border-radius:999px;font-size:13px}.chips button[aria-pressed=true]{border-color:var(--brand)}.chips svg{width:18px;height:18px}
+.menu{grid-template-columns:repeat(2,minmax(0,1fr))}.menu .card{border-width:1px;gap:6px}.menu .card>b{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.step{gap:6px}.del,.more summary{color:var(--color-danger)}.del{margin-left:auto;border:0;background:none}
+.kasirbar{justify-content:space-between}.more{position:relative;margin-left:auto}.more summary{list-style:none;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 12px}.more[open]>button{position:absolute;right:0;top:48px;z-index:4;white-space:nowrap;color:var(--color-danger);box-shadow:0 8px 24px #30251d26}
+.order h2{margin-top:0}.line{border-bottom:1px solid var(--line);padding-bottom:12px}.paybar{border-top:1px solid var(--line)}.paybar .main{border-radius:12px}
+.tickets .card{border-top:4px solid var(--accent)}.tickets .card:has([role=alert]){border-color:var(--color-danger)}[role=alert]{color:var(--color-danger)}
+.badges small{color:var(--brand)}th{font-size:12px;color:var(--color-muted)}p:only-child,#none{color:var(--color-muted)}.tickets>p{grid-column:1/-1;text-align:center;padding:32px;border:1px dashed var(--line);border-radius:14px}
+.stat,.kpi .card{background:var(--card);color:var(--ink);border:1px solid var(--line)}.kpi .card:first-child{background:var(--brand);color:#fff}.kpi .card:first-child small{color:#fff}
+#msg{border-radius:12px}
+#nav{background:var(--card);border-top:1px solid var(--line);border-radius:0;gap:2px}#nav button{color:var(--color-muted);border-radius:10px;font-size:11px;min-width:0}#nav button[aria-pressed=true]{background:var(--brand);color:#fff}
+.bar{border-radius:14px}
+@media(min-width:768px){:root{--side:88px;--panel:300px}#nav{border:0;border-right:1px solid var(--line)}.brand{color:var(--brand)}.menu{grid-template-columns:repeat(auto-fill,minmax(max(132px,calc(25% - 10px)),1fr))}.order,.order.show{top:0;right:0;bottom:0;border-radius:0;border-width:0 0 0 1px;box-shadow:none}}
+@media(min-width:1024px){:root{--side:224px;--panel:340px}#nav button{font-size:14px}}
+@media(min-width:1280px){:root{--panel:370px}}
+</style></head><body>
 <header><h1 class="row">Cafe Nonformal</h1><nav id="nav" aria-label="Layar"></nav></header>
 <main id="app">Memuat data… Jika tetap begini, buka file ini di Chrome atau Safari.</main><div id="msg" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -96,7 +113,7 @@ let db,assets,cfg,orders=undefined,view='kasir',cart={},q='',cat='Semua',pay='',
 const sample=()=>({active:'a1',qris:'',events:{a1:{name:'Acara contoh (sementara)',items:{m1:{name:'Es kopi susu (sementara)',desc:'Espresso, susu segar, dan gula aren.',cat:'Kopi',price:10000},m2:{name:'Teh manis (sementara)',desc:'Teh seduh hangat atau dingin.',cat:'Non kopi',price:5000},m3:{name:'Roti bakar (sementara)',desc:'Roti panggang renyah dengan olesan manis.',cat:'Makanan',price:8000}}}}});
 const say=t=>{$('#msg').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('#msg').textContent='',6000)};
 const src=p=>esc(p);
-const pic=(i,c='')=>i.photo?`<img class="${c}" src="${src(i.photo)}" alt="${esc(i.name)}" loading="lazy">`:`<span class="ph ${c}" aria-hidden="true">${esc((i.name||'?')[0])}</span>`;
+const pic=(i,c='')=>i.photo?`<img class="${c}" src="${src(i.photo)}" alt="${esc(i.name)}" loading="lazy">`:`<span class="ph ${c}" aria-hidden="true">${catIcon(CAT_ICONS[i.cat]?i.cat:'Lainnya')}</span>`;
 const ev=()=>cfg.events[cfg.active];
 const nextNo=()=>Math.max(0,...orders.filter(o=>day(o.at)==day(Date.now())&&(o.kasir||'')==ks&&o.status!='batal'&&o.at>(cfg.reset?.[ks]||0)).map(o=>o.no||0))+1;
 const open=o=>o.status=='baru'||o.status=='siap';
@@ -134,11 +151,11 @@ const list=Object.entries(it).filter(([,i])=>inCat(i)),found=list.some(([,i])=>i
 return `<div class="top">${head()}
 <input id="q" type="search" aria-label="Cari menu" placeholder="Cari menu" value="${esc(q)}">
 <nav class="chips" aria-label="Kategori">${['Semua',...CATS].map(c=>btn('cat',catIcon(c)+c,`data-k="${c}" aria-pressed="${cat==c}"`)).join('')}</nav></div>
-<div class="row"><b>Kasir ${ks}</b>${btn('ks','Ganti kasir','data-k=""')}${btn('reset',del=='reset'?'Yakin? Ketuk lagi':'Reset antrian ke 1')}</div>
+<div class="row kasirbar"><b>Kasir ${ks}</b>${btn('ks','Ganti kasir','data-k=""')}<details class="more" ${del=='reset'?'open':''}><summary aria-label="Aksi lain">•••</summary>${btn('reset',del=='reset'?'Yakin? Ketuk lagi':'Reset antrian ke 1')}</details></div>
 <div class="pos"><section aria-label="Daftar menu">
 <h2>${cat=='Semua'?'Semua menu':cat}</h2><div class="menu">${list.map(([k,i])=>card(k,i)).join('')}</div><p id="none" ${found?'hidden':''}>${q?'Menu tidak ditemukan.':'Belum ada menu di kategori ini.'}</p>
 <h2>Belum diantar</h2>${orders.filter(open).map(o=>`<div class="row card">Pesanan ${num(o)}${o.cust?' · '+esc(o.cust):''}: <b>${Object.keys(STANDS).some(st=>o['amb_'+st])?'Diambil waiter':isReady(o)?'✓ Siap':'⏳ Disiapkan'}</b> ${btn('print','Cetak',`data-k="${o.id}"`)} ${btn('cancel',del==o.id?'Yakin batalkan?':'Batalkan',`data-k="${o.id}"`)}</div>`).join('')||'<p>Tidak ada.</p>'}</section>
-<aside class="card order${panel=='cart'?' show':''}" id="pesanan" aria-label="Keranjang">${btn('close','Tutup','class="x"')}<h2>Order Menu</h2>${lines.map(([k,n])=>{const v=it[id(k)];return`<div class="line">${pic(v,'thumb')}<div><b>${esc(v.name)}</b><br><small>${esc(opt(k))}</small></div><div class="qty">${btn('less','−',`data-k="${k}" aria-label="Kurangi ${esc(v.name)}"`)}<b>${n}</b>${btn('add','+',`data-k="${k}" aria-label="Tambah ${esc(v.name)}" ${v.out?'disabled':''}`)}<span class="price">${rp(n*price(k))}</span></div><input class="note" data-note="${k}" aria-label="Catatan ${esc(v.name)}" placeholder="Catatan item" value="${esc(notes[k]||'')}"></div>`}).join('')||'<p>Pilih menu untuk menambah.</p>'}
+<aside class="card order${panel=='cart'?' show':''}" id="pesanan" aria-label="Keranjang">${btn('close','Tutup','class="x"')}<h2>Order Menu</h2>${lines.map(([k,n])=>{const v=it[id(k)];return`<div class="line">${pic(v,'thumb')}<div><b>${esc(v.name)}</b><br><small>${esc(opt(k))}</small><br><small>${rp(price(k))} per porsi</small></div><div class="qty">${btn('less','−',`data-k="${k}" aria-label="Kurangi ${esc(v.name)}"`)}<b>${n}</b>${btn('add','+',`data-k="${k}" aria-label="Tambah ${esc(v.name)}" ${v.out?'disabled':''}`)}<span class="price">${rp(n*price(k))}</span></div>${btn('drop','Hapus',`class="del note" data-k="${k}" aria-label="Hapus ${esc(v.name)}"`)}<input class="note" data-note="${k}" aria-label="Catatan ${esc(v.name)}" placeholder="Catatan item" value="${esc(notes[k]||'')}"></div>`}).join('')||'<p>Pilih menu untuk menambah.</p>'}
 <div class="two"><label class="field">Nama pemesan<input data-cust="name" autocomplete="off" value="${esc(cust.name)}"></label><div class="field">Nomor antrian<div class="big">${ks?ks+nextNo():'–'}</div></div></div>
 <label class="field">Catatan tambahan<textarea data-cust="note" rows="2">${esc(cust.note)}</textarea></label>
 <div class="row">${['Tunai','QRIS'].map(x=>btn('pay',x,`data-k="${x}" aria-pressed="${pay==x}"`)).join('')}</div>
@@ -146,7 +163,7 @@ ${pay=='Tunai'?`<label>Uang diterima <input id="cash" inputmode="numeric" value=
 ${pay=='QRIS'?btn('pay','Tampilkan QRIS','data-k="QRIS"'):''}
 <div class="paybar"><div class="total"><span>Total</span><span class="big">${rp(t)}</span></div>${btn('send',busy?'Mengirim…':'Bayar',`class="main" id="send" ${ready()?'':'disabled'}`)}</div></aside></div>
 ${qr?`${btn('noqr','','class="shade" style="z-index:6" aria-label="Tutup QRIS"')}<div class="sheet" style="z-index:7;text-align:center" role="dialog" aria-label="Pembayaran QRIS"><h2>Scan QRIS</h2><p class="big">${rp(t)}</p>${cfg.qris?`<img src="${src(cfg.qris)}" alt="Kode QRIS cafe" style="width:100%;max-height:45vh;object-fit:contain">`:'<p><b>Gambar QRIS belum diunggah.</b> Minta Koordinator mengunggahnya di layar Laporan.</p>'}<p>Cek uang masuk di aplikasi QRIS dulu.</p>${ks?'':'<p><b>Pilih Kasir A atau B dulu.</b></p>'}<div class="row" style="justify-content:center">${btn('noqr','Tutup')}${btn('send','Sudah dibayar, kirim',`class="main" ${ready()?'':'disabled'}`)}</div></div>`:''}
-${count?btn('cart',`<span>${count} item · ${rp(t)}</span><span>Lihat Pesanan</span>`,'class="main bar"'):''}
+${count?btn('cart',`<span>${lines.length} menu, ${count} porsi · ${rp(t)}</span><span>Lihat Pesanan</span>`,'class="main bar"'):''}
 ${m?`${btn('close','','class="shade" aria-label="Tutup pilihan"')}<div class="sheet" role="dialog" aria-label="Pilihan ${esc(m.name)}"><h2>${esc(m.name)}</h2>${sizes(m).length?chips(panel,'Ukuran','Size',sizes(m),size(panel,m)):''}${drink(m)?Object.entries(OPTS).map(([g,v])=>chips(panel,g,g,v,pick(panel,g))).join(''):''}<p class="big">${rp(price(panel+'@'+size(panel,m)))}</p><div class="row">${btn('close','Batal')}${btn('put','Tambah ke pesanan',`class="main" data-k="${panel}" ${m.out?'disabled':''}`)}</div></div>`:panel=='cart'?btn('close','','class="shade dim" aria-label="Tutup keranjang"'):''}`}
 const change=()=>cash>=total()?'Kembalian '+rp(cash-total()):'Uang belum cukup';
 const ready=()=>!busy&&ks&&total()>0&&(pay=='QRIS'&&cfg.qris||pay=='Tunai'&&cash>=total());
@@ -216,6 +233,7 @@ if(a=='open'||a=='cart')panel=a=='cart'?a:k;
 if(a=='minus'){const c=Object.keys(cart).filter(c=>id(c)==k).pop();if(c&&!--cart[c])delete cart[c]}
 if(a=='opt')(sel[k]=sel[k]||{})[b.dataset.g]=b.dataset.v;
 if(a=='put'){const i=ev().items[k],z=size(k,i),key=(drink(i)?[k,...Object.keys(OPTS).map(g=>pick(k,g))].join('~'):k)+(z?'@'+z:'');cart[key]=(cart[key]||0)+1;panel='';say('Masuk ke pesanan')}
+if(a=='drop')delete cart[k];
 if(a=='add')cart[k]=(cart[k]||0)+1;
 if(a=='less'&&!--cart[k])delete cart[k];
 if(a=='pay'){pay=k;qr=k=='QRIS'}
