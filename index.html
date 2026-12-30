@@ -428,4 +428,22 @@ document.addEventListener('touchend',e=>{
 });
 })();
 </script>
+<script>
+/* Transisi antar halaman */
+(()=>{
+let go=false;
+document.addEventListener('click',e=>{if(e.target.closest('#nav [data-a=view]'))go=true},true);
+const opt={duration:250,easing:'cubic-bezier(0.16,1,0.3,1)',id:'page'};
+function enter(el){
+ const fixed=getComputedStyle(el).position=='fixed';
+ // elemen melayang (keranjang, bar) hanya memudar; induknya tidak digeser agar posisinya tidak lompat
+ if(!fixed&&(getComputedStyle(el).display=='contents'||[...el.querySelectorAll('*')].some(n=>getComputedStyle(n).position=='fixed'))){[...el.children].forEach(enter);return}
+ el.getAnimations().filter(a=>a.id=='page').forEach(a=>a.cancel());
+ el.animate(fixed?[{opacity:0},{opacity:1}]:[{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],opt);
+}
+const base=render;
+render=function(){base.apply(this,arguments);if(!go)return;go=false;
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)[...document.getElementById('app').children].forEach(enter)};
+})();
+</script>
 </body></html>
