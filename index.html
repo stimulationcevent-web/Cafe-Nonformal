@@ -101,9 +101,17 @@ input[type=search]{border-radius:12px;box-shadow:none}
 @media(min-width:768px){:root{--side:88px;--panel:300px}#nav{border:0;border-right:1px solid var(--line)}.brand{color:var(--brand)}.menu{grid-template-columns:repeat(auto-fill,minmax(max(132px,calc(25% - 10px)),1fr))}.order,.order.show{top:0;right:0;bottom:0;border-radius:0;border-width:0 0 0 1px;box-shadow:none}}
 @media(min-width:1024px){:root{--side:224px;--panel:340px}#nav button{font-size:14px}}
 @media(min-width:1280px){:root{--panel:370px}}
+</style><style>
+.loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;pointer-events:none}
+.loading i{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--brand);animation:putar .8s linear infinite}
+@keyframes putar{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.loading i{animation-duration:2s!important}}
+body:has(.pilih)>header>h1,body:has(.loading)>header>h1,body:has(#pass)>header>h1{display:none}
+.pilih{position:fixed;left:0;right:0;top:50%;transform:translateY(calc(-50% - 33px));margin:0 auto;width:calc(100% - 32px);max-height:calc(100dvh - 100px);overflow:auto}
+@media(min-width:768px){.pilih{left:var(--side);width:calc(100% - var(--side) - 32px);transform:translateY(-50%)}}
 </style></head><body>
 <header><h1 class="row">Cafe Nonformal</h1><nav id="nav" aria-label="Layar"></nav></header>
-<main id="app">Memuat data… Jika tetap begini, buka file ini di Chrome atau Safari.</main><div id="msg" role="status"></div>
+<main id="app"><div class="loading" role="status"><i aria-hidden="true"></i><span>Memuat data… Jika tetap begini, buka file ini di Chrome atau Safari.</span></div></main><div id="msg" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=s=>document.querySelector(s),rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -145,7 +153,7 @@ return `<article class="card${n?' picked':''}" data-n="${esc(i.name.toLowerCase(
 const chips=(k,g,label,v,now)=>`<div class="opts" role="group" aria-label="${g}"><span>${label}</span>${v.map(o=>btn('opt',o,`data-k="${k}" data-g="${g}" data-v="${o}" aria-pressed="${now==o}"`)).join('')}</div>`;
 const head=()=>`<div class="head"><span class="logo"><img src="${LOGO}" alt="" width="56" height="56"></span><div><h1>Cafe Nonformal</h1><span class="open">● Buka</span> <small>${esc(ev().name)}</small></div></div>`;
 const todays=()=>orders.filter(o=>day(o.at)==day(Date.now())&&o.status!='batal'&&!o.hapus);
-function kasir(){if(!ks)return `<section class="card" style="max-width:420px;margin:24px auto;text-align:center">${head()}<h2>HP ini dipakai siapa?</h2>${['A','B'].map(x=>btn('ks','Kasir '+x,`class="main" data-k="${x}" style="width:100%;min-height:72px;margin:8px 0;font-size:22px"`)).join('')}</section>`;
+function kasir(){if(!ks)return `<section class="card pilih" style="max-width:420px;text-align:center">${head()}<h2>HP ini dipakai siapa?</h2>${['A','B'].map(x=>btn('ks','Kasir '+x,`class="main" data-k="${x}" style="width:100%;min-height:72px;margin:8px 0;font-size:22px"`)).join('')}</section>`;
 const it=ev().items,t=total(),lines=Object.entries(cart).filter(([k])=>it[id(k)]),count=lines.reduce((n,l)=>n+l[1],0),m=it[panel];
 const list=Object.entries(it).filter(([,i])=>inCat(i)),found=list.some(([,i])=>i.name.toLowerCase().includes(q));
 return `<div class="top">${head()}
@@ -290,7 +298,7 @@ function showLogin(msg=''){document.body.classList.remove('kasir');$('#nav').inn
 $('#app').innerHTML=`<form id="login" class="card"><span class="logo"><img src="${LOGO}" alt="" width="96" height="96"></span><h2>Cafe Nonformal</h2><label class="field">Email<input id="email" type="email" autocomplete="username" required></label><label class="field">Password<input id="pass" type="password" autocomplete="current-password" required></label><p role="alert">${esc(msg)}</p><button class="main" type="submit">Masuk</button></form>`;
 $('#login').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;b.textContent='Masuk…';
 const{error}=await sb.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#pass').value});if(error)showLogin('Gagal masuk. Cek email, password, dan internet.');else{try{localStorage.removeItem('sesi')}catch{}start()}}}
-async function start(){$('#app').textContent='Memuat data…';db=supaDb();assets=supaAssets;cfg=orders=seen=undefined;
+async function start(){$('#app').innerHTML='<div class="loading" role="status"><i aria-hidden="true"></i><span>Memuat data…</span></div>';db=supaDb();assets=supaAssets;cfg=orders=seen=undefined;
 const update=()=>{if(!document.activeElement.matches('input:not([type=checkbox]),select,textarea'))render()};
 db.doc('app/config').onSnapshot(s=>{cfg=s.exists?structuredClone(s.data()):sample();if(s.exists)cekSesi();update()});
 db.collection('orders').onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));const n=orders.filter(o=>o.status=='baru').map(o=>o.id);const baru=seen&&orders.some(o=>n.includes(o.id)&&!seen.includes(o.id)&&o.items.some(i=>station(i)==view));const r=parts().filter(x=>x.ready).map(x=>x.o.id+x.st);if(ready0&&view=='waiter'&&r.some(i=>!ready0.includes(i))){beep();say('Ada pesanan siap diambil')}ready0=r;const c=parts().filter(x=>x.o['call_'+x.st]&&!x.o['amb_'+x.st]).map(x=>({key:x.o.id+x.st+x.o['call_'+x.st],t:'Antrian '+(x.o.kasir||'')+x.o.no+', ambil di '+STANDS[x.st]}));const baruCall=calls0&&c.find(x=>!calls0.includes(x.key));calls0=c.map(x=>x.key);if(baruCall&&view=='waiter'){beep();navigator.vibrate?.([400,200,400]);say(baruCall.t)}seen=n;update();if(baru){beep();say('Ada pesanan baru')}});
