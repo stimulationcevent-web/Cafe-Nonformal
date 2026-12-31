@@ -120,6 +120,15 @@ body:has(.pilih)>header>h1,body:has(.loading)>header>h1,body:has(#pass)>header>h
 .trx article{padding:12px 0;border-bottom:1px solid var(--line)}.trx-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.trx ul{list-style:none;margin:6px 0;padding:0;font-size:15px}
 body:has(#pass) #nav{display:none}
 #app form:has(#pass){position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);margin:0 auto;width:min(380px,calc(100% - 32px));max-width:none;max-height:100dvh;overflow:auto;box-sizing:border-box}
+</style><style>
+.card.pilih{background:none;border:0;max-width:540px!important;padding:8px 4px}.pilih h2{margin:28px 0 18px;font-size:22px}
+.kpilih{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;margin-bottom:16px;border-bottom:8px solid var(--ink);padding:0 4px}
+.kpilih .tiket{display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden;border:0;border-radius:999px 999px 0 0;background:var(--brand);color:#fff}
+.kpilih [data-k=B]{background:var(--accent)}
+.kpilih .huruf{display:block;font:800 clamp(72px,11vw,112px)/1 'Plus Jakarta Sans',sans-serif;padding:52px 0 32px}
+.kpilih .stub{display:grid;gap:2px;margin:0 10px;padding:16px 6px;border-radius:12px 12px 0 0;background:var(--card);color:var(--ink);font-size:18px}
+.kpilih .stub small{font-weight:500}
+.kpilih .tiket:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </style></head><body>
 <header><h1 class="row">Cafe Nonformal</h1><nav id="nav" aria-label="Layar"></nav></header>
 <main id="app"><div class="loading" role="status"><i aria-hidden="true"></i><span>Memuat data… Jika tetap begini, buka file ini di Chrome atau Safari.</span></div></main><div id="msg" role="status"></div>
@@ -164,7 +173,7 @@ return `<article class="card${n?' picked':''}" data-n="${esc(i.name.toLowerCase(
 const chips=(k,g,label,v,now)=>`<div class="opts" role="group" aria-label="${g}"><span>${label}</span>${v.map(o=>btn('opt',o,`data-k="${k}" data-g="${g}" data-v="${o}" aria-pressed="${now==o}"`)).join('')}</div>`;
 const head=()=>`<div class="head"><span class="logo"><img src="${LOGO}" alt="" width="56" height="56"></span><div><h1>Cafe Nonformal</h1><span class="open">● Buka</span> <small>${esc(ev().name)}</small></div></div>`;
 const todays=()=>orders.filter(o=>day(o.at)==day(Date.now())&&o.status!='batal'&&!o.hapus);
-function kasir(){if(!ks)return `<section class="card pilih" style="max-width:420px;text-align:center">${head()}<h2>HP ini dipakai siapa?</h2>${['A','B'].map(x=>btn('ks','Kasir '+x,`class="main" data-k="${x}" style="width:100%;min-height:72px;margin:8px 0;font-size:22px"`)).join('')}</section>`;
+function kasir(){if(!ks)return `<section class="card pilih" style="max-width:420px;text-align:center">${head()}<h2>HP ini dipakai siapa?</h2><div class="kpilih">${['A','B'].map(x=>btn('ks',`<span class="huruf ib" aria-hidden="true">${x}</span><span class="stub"><b>Kasir ${x}</b><small>Antrian ${x}1, ${x}2, ${x}3</small></span>`,`class="tiket" data-k="${x}"`)).join('')}</div><small>Bisa diganti kapan saja lewat tombol Ganti kasir.</small></section>`;
 const it=ev().items,t=total(),lines=Object.entries(cart).filter(([k])=>it[id(k)]),count=lines.reduce((n,l)=>n+l[1],0),m=it[panel];
 const list=Object.entries(it).filter(([,i])=>inCat(i)),found=list.some(([,i])=>i.name.toLowerCase().includes(q));
 return `<div class="top">${head()}
