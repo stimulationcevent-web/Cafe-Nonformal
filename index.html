@@ -109,6 +109,15 @@ input[type=search]{border-radius:12px;box-shadow:none}
 body:has(.pilih)>header>h1,body:has(.loading)>header>h1,body:has(#pass)>header>h1{display:none}
 .pilih{position:fixed;left:0;right:0;top:50%;transform:translateY(calc(-50% - 33px));margin:0 auto;width:calc(100% - 32px);max-height:calc(100dvh - 100px);overflow:auto}
 @media(min-width:768px){.pilih{left:var(--side);width:calc(100% - var(--side) - 32px);transform:translateY(-50%)}}
+</style><style>
+.laku-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.laku-grid h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:16px}.laku-grid h3 svg{width:20px;height:20px}
+.laku{list-style:none;margin:0;padding:0;counter-reset:n}
+.laku li{counter-increment:n;display:grid;grid-template-columns:24px 1fr auto;gap:4px 8px;padding:8px 0;font-size:15px}
+.laku li::before{content:counter(n);font-weight:700;color:var(--color-muted)}
+.laku i{grid-column:2/-1;height:8px;border-radius:4px;background:var(--line)}
+.laku .juara{font-weight:700}.laku .juara i{background:var(--brand)}
+.trx article{padding:12px 0;border-bottom:1px solid var(--line)}.trx-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.trx ul{list-style:none;margin:6px 0;padding:0;font-size:15px}
 </style></head><body>
 <header><h1 class="row">Cafe Nonformal</h1><nav id="nav" aria-label="Layar"></nav></header>
 <main id="app"><div class="loading" role="status"><i aria-hidden="true"></i><span>Memuat data… Jika tetap begini, buka file ini di Chrome atau Safari.</span></div></main><div id="msg" role="status"></div>
@@ -191,13 +200,17 @@ const chart=sold=>{const l=Object.entries(sold).sort((a,b)=>b[1]-a[1]),max=l[0]?
 let buka=false;
 const hash=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cafe-nonformal:'+t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const kunci=()=>`<section class="card" style="max-width:420px;margin:24px auto;text-align:center"><h2>${cfg.pinLaporan?'Laporan khusus Koordinator Cafe':'Koordinator, buat PIN laporan'}</h2><label class="field">PIN (4 sampai 8 angka)<input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label>${btn('pin',cfg.pinLaporan?'Buka laporan':'Simpan PIN','class="main"')}</section>`;
+function terlaris(l){const g={};l.forEach(o=>o.items.forEach(i=>{const c=CATS.includes(i.cat)?i.cat:'Lainnya';g[c]=g[c]||{};g[c][i.name]=(g[c][i.name]||0)+i.qty}));
+const isi=CATS.filter(c=>g[c]).map(c=>{const r=Object.entries(g[c]).sort((a,b)=>b[1]-a[1]),max=r[0][1];
+return `<section class="card"><h3>${catIcon(c)} ${c}</h3><ol class="laku">${r.map(([n,q])=>`<li${q==max?' class="juara"':''}><span>${esc(n)}</span><b>${q} porsi</b><i style="width:${q/max*100}%"></i></li>`).join('')}</ol></section>`}).join('');
+return `<h2>Menu paling laku</h2>${isi?`<div class="laku-grid">${isi}</div>`:'<p>Belum ada penjualan di tanggal ini.</p>'}`}
 function laporan(){if(!buka)return kunci()+tombolKeluar();const l=orders.filter(o=>day(o.at)==date&&o.status!='batal'&&!o.hapus).sort((a,b)=>b.at-a.at),sum=x=>x.reduce((s,o)=>s+o.total,0),sold={};
 l.forEach(o=>o.items.forEach(i=>sold[i.name]=(sold[i.name]||0)+i.qty));
 const kpi=(icon,t,x,p)=>{const tag=p?'button':'div';return`<${tag} class="card" ${p?`type="button" data-a="hist" data-k="${p}" style="text-align:left"`:''}>${ico(icon)}<div>${t}</div><div class="big">${rp(sum(x))}</div><small>${x.length} transaksi${p?'. Ketuk untuk riwayat':''}</small></${tag}>`};
 return `<div class="row"><label>Tanggal <input type="date" id="date" value="${date}"></label></div><div class="kpi">${kpi('laporan','Total Semua',l)}${kpi('kasir','Tunai',l.filter(o=>o.pay=='Tunai'),'Tunai')}${kpi('guru','QRIS',l.filter(o=>o.pay=='QRIS'),'QRIS')}</div>
-${['Tunai','QRIS'].filter(p=>p==hist).map(p=>{const x=l.filter(o=>o.pay==p);return`${btn('nohist','','class="shade" aria-label="Tutup riwayat"')}<div class="sheet scroll" role="dialog" aria-label="Riwayat ${p}"><h2>Riwayat ${p}</h2>${x.length?`<table><thead><tr><th>Waktu</th><th>Pesanan</th><th>Nominal</th></tr></thead><tbody>${x.map(o=>`<tr><td>${new Date(o.at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</td><td>${num(o)}</td><td>${rp(o.total)} ${btn('print','Cetak',`data-k="${o.id}"`)}</td></tr>`).join('')}</tbody></table>`:'<p>Belum ada transaksi.</p>'}${btn('nohist','Tutup','class="main"')}</div>`}).join('')}
+${['Tunai','QRIS'].filter(p=>p==hist).map(p=>{const x=l.filter(o=>o.pay==p);return`${btn('nohist','','class="shade" aria-label="Tutup riwayat"')}<div class="sheet scroll" role="dialog" aria-label="Riwayat ${p}"><h2>Riwayat ${p}</h2>${x.length?`<div class="trx">${x.map(o=>`<article><div class="trx-h"><b>Antrian ${num(o)}</b><small>${new Date(o.at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}${o.cust?' · '+esc(o.cust):''}</small></div><ul>${o.items.map(i=>`<li><b>${i.qty}×</b> ${esc(i.name)}${i.opt?` <small>(${esc(i.opt)})</small>`:''}</li>`).join('')}</ul><div class="trx-h"><span class="price">${rp(o.total)}</span>${btn('print','Cetak',`data-k="${o.id}"`)}</div></article>`).join('')}</div>`:'<p>Belum ada transaksi.</p>'}${btn('nohist','Tutup','class="main"')}</div>`}).join('')}
 <section class="card scroll"><h2>Keuangan per stand</h2><table><thead><tr><th>Stand</th><th>Tunai</th><th>QRIS</th><th>Total</th></tr></thead><tbody>${[['Kopi',true],['Dapur dan lainnya',false]].map(([n,isK])=>{const v=p=>l.filter(o=>!p||o.pay==p).reduce((s,o)=>s+o.items.filter(i=>(i.cat=='Kopi')==isK).reduce((a,i)=>a+i.price*i.qty,0),0);return`<tr><td>${n}</td><td>${rp(v('Tunai'))}</td><td>${rp(v('QRIS'))}</td><td><b>${rp(v())}</b></td></tr>`}).join('')}</tbody></table></section>
-<section class="card"><h2>Menu paling laku</h2>${chart(sold)}</section><p>Yang dihapus hanya pesanan tanggal ini yang sudah diantar atau dibatalkan.</p>${btn('wipe',del=='wipe'?'Yakin hapus? Ketuk lagi':'Hapus laporan tanggal ini')}`}
+${terlaris(l)}<p>Yang dihapus hanya pesanan tanggal ini yang sudah diantar atau dibatalkan.</p>${btn('wipe',del=='wipe'?'Yakin hapus? Ketuk lagi':'Hapus laporan tanggal ini')}`}
 let edit='',hist='';
 const tombolKeluar=()=>`<div class="row">${btn('keluar',del=='keluar'?'Yakin keluar? Ketuk lagi':'Keluar dari HP ini')}</div>`;
 const qrisKartu=()=>`<section class="card"><h2>QRIS</h2>${cfg.qris?`<img class="thumb" src="${src(cfg.qris)}" alt="QRIS tersimpan">`:'<p>Belum ada gambar.</p>'}${assets?`<label class="file">Unggah QRIS <input type="file" accept="image/*" data-up="qris"></label>`:''}</section>`;
