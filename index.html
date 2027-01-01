@@ -129,6 +129,34 @@ body:has(#pass) #nav{display:none}
 .kpilih .stub{display:grid;gap:2px;margin:0 10px;padding:16px 6px;border-radius:12px 12px 0 0;background:var(--card);color:var(--ink);font-size:18px}
 .kpilih .stub small{font-weight:500}
 .kpilih .tiket:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>/* Papan menu kedai */
+:root{--color-background:#F3F3F0;--color-surface:#fff;--color-primary:#3B2416;--color-secondary:#34549A;--color-border:#D5D4CE;--color-text:#201914;--color-muted:#5F5B55;--color-danger:#B83A27;--soft:#E9E8E3}
+body{font-family:Barlow,sans-serif;font-size:15px}
+h1,h2,h3,.big,.price,.brand,.menu .card>b{font-family:'Barlow Semi Condensed',Barlow,sans-serif}
+button,input,select,textarea,.file,.card,.bar,img,#msg,#nav button,.more summary{border-radius:4px}
+.card{box-shadow:none}
+button,button.add,input,input[type=search],textarea{border-radius:4px!important}
+.main,.add,.bar{background:var(--color-danger);border-color:var(--color-danger);color:#fff}
+/* kategori: garis bawah, bukan pil */
+.chips{border-bottom:2px solid var(--line);gap:0}
+.chips button,.chips button[aria-pressed=true]{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--color-muted);padding:0 14px}
+.chips button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--color-danger)}
+/* menu: tanpa kotak ikon kalau belum ada foto */
+.menu .ph{display:none}
+.menu{gap:8px}.menu .card{border:1px solid var(--line);border-left:5px solid var(--color-primary);padding:12px}
+.menu .card>b{font-size:19px}.menu .price{font-size:18px}
+/* navigasi gelap */
+#nav{color:#fff}#nav{background:var(--ink);border-color:var(--ink)}
+#nav button{color:#CFC8BF}#nav button[aria-pressed=true]{background:#fff;color:var(--ink)}
+@media(min-width:768px){header .brand,#nav .brand{background:#fff;color:var(--ink);padding:8px;border-radius:4px}}
+/* pilih kasir */
+.kpilih{border:0;padding:0;gap:10px}
+.kpilih .tiket,.kpilih .tiket[data-k]{border-radius:4px;background:var(--color-primary)}
+.kpilih .tiket[data-k=B]{background:var(--color-secondary)}
+.kpilih .huruf{font-family:'Barlow Semi Condensed',sans-serif;font-size:96px;padding:24px 0}
+.kpilih .stub{margin:0;border-radius:0}
+.card.pilih .row{justify-content:center}
 </style></head><body>
 <header><h1 class="row">Cafe Nonformal</h1><nav id="nav" aria-label="Layar"></nav></header>
 <main id="app"><div class="loading" role="status"><i aria-hidden="true"></i><span>Memuat data… Jika tetap begini, buka file ini di Chrome atau Safari.</span></div></main><div id="msg" role="status"></div>
