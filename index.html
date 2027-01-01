@@ -260,7 +260,8 @@ if(a=='reset'){if(del!='reset')del='reset';else{del=null;if(orders.some(x=>open(
 if(a=='wipe'){if(del=='wipe'){del=null;const x=orders.filter(o=>day(o.at)==date&&!o.hapus&&(o.status=='diantar'||o.status=='batal'));let ok=true;for(const r of x)ok=await save(db.doc('orders/'+r.id).update({hapus:true}))&&ok;if(ok)say(x.length?'Laporan dihapus':'Tidak ada yang bisa dihapus')}else del='wipe'}
 if(a=='view'){if(view!=k)scrollTo(0,0);view=k;if(k=='dapur'||k=='kopi'||k=='waiter'){audio=audio||new AudioContext();audio.resume();beep();navigator.wakeLock?.request('screen').catch(()=>{})}}
 if(a=='cat'){cat=k;scrollTo(0,0)}
-if(a=='ks'){const n=($('#nmk')?.value||'').trim();if(!n){say('Isi nama kasir dulu');$('#nmk')?.focus();return}nm=n;draf='';ks=k;try{localStorage.setItem('kasir',k);sessionStorage.setItem('namaKasir',n)}catch{}}
+if(a=='ks'&&!k){ks='';draf='';try{localStorage.setItem('kasir','')}catch{}}
+if(a=='ks'&&k){const n=($('#nmk')?.value||'').trim();if(!n){say('Isi nama kasir dulu');$('#nmk')?.focus();return}nm=n;draf='';ks=k;try{localStorage.setItem('kasir',k);sessionStorage.setItem('namaKasir',n)}catch{}}
 if(a=='view'||a=='close')panel='';
 if(a=='open'||a=='cart')panel=a=='cart'?a:k;
 if(a=='minus'){const c=Object.keys(cart).filter(c=>id(c)==k).pop();if(c&&!--cart[c])delete cart[c]}
