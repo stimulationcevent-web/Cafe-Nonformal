@@ -129,34 +129,6 @@ body:has(#pass) #nav{display:none}
 .kpilih .stub{display:grid;gap:2px;margin:0 10px;padding:16px 6px;border-radius:12px 12px 0 0;background:var(--card);color:var(--ink);font-size:18px}
 .kpilih .stub small{font-weight:500}
 .kpilih .tiket:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
-<style>/* Papan menu kedai */
-:root{--color-background:#F3F3F0;--color-surface:#fff;--color-primary:#3B2416;--color-secondary:#34549A;--color-border:#D5D4CE;--color-text:#201914;--color-muted:#5F5B55;--color-danger:#B83A27;--soft:#E9E8E3}
-body{font-family:Barlow,sans-serif;font-size:15px}
-h1,h2,h3,.big,.price,.brand,.menu .card>b{font-family:'Barlow Semi Condensed',Barlow,sans-serif}
-button,input,select,textarea,.file,.card,.bar,img,#msg,#nav button,.more summary{border-radius:4px}
-.card{box-shadow:none}
-button,button.add,input,input[type=search],textarea{border-radius:4px!important}
-.main,.add,.bar{background:var(--color-danger);border-color:var(--color-danger);color:#fff}
-/* kategori: garis bawah, bukan pil */
-.chips{border-bottom:2px solid var(--line);gap:0}
-.chips button,.chips button[aria-pressed=true]{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--color-muted);padding:0 14px}
-.chips button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--color-danger)}
-/* menu: tanpa kotak ikon kalau belum ada foto */
-.menu .ph{display:none}
-.menu{gap:8px}.menu .card{border:1px solid var(--line);border-left:5px solid var(--color-primary);padding:12px}
-.menu .card>b{font-size:19px}.menu .price{font-size:18px}
-/* navigasi gelap */
-#nav{color:#fff}#nav{background:var(--ink);border-color:var(--ink)}
-#nav button{color:#CFC8BF}#nav button[aria-pressed=true]{background:#fff;color:var(--ink)}
-@media(min-width:768px){header .brand,#nav .brand{background:#fff;color:var(--ink);padding:8px;border-radius:4px}}
-/* pilih kasir */
-.kpilih{border:0;padding:0;gap:10px}
-.kpilih .tiket,.kpilih .tiket[data-k]{border-radius:4px;background:var(--color-primary)}
-.kpilih .tiket[data-k=B]{background:var(--color-secondary)}
-.kpilih .huruf{font-family:'Barlow Semi Condensed',sans-serif;font-size:96px;padding:24px 0}
-.kpilih .stub{margin:0;border-radius:0}
-.card.pilih .row{justify-content:center}
 </style></head><body>
 <header><h1 class="row">Cafe Nonformal</h1><nav id="nav" aria-label="Layar"></nav></header>
 <main id="app"><div class="loading" role="status"><i aria-hidden="true"></i><span>Memuat data… Jika tetap begini, buka file ini di Chrome atau Safari.</span></div></main><div id="msg" role="status"></div>
@@ -181,7 +153,8 @@ const btn=(a,label,extra='')=>`<button type="button" data-a="${a}" ${extra}>${la
 
 const cust={name:'',note:''};
 const CATS=['Kopi','Non kopi','Makanan','Snack','Lainnya'];
-let ks='';
+let ks='',nm='',draf='';try{nm=sessionStorage.getItem('namaKasir')||''}catch{}
+document.addEventListener('input',e=>{if(e.target.id=='nmk')draf=e.target.value});
 const OPTS={Suhu:['Panas','Dingin'],Gula:['Tanpa','Sedikit','Normal'],Es:['Sedikit','Normal']},sel={},notes={};
 const drink=i=>i.cat=='Kopi'||i.cat=='Non kopi',id=k=>k.split(/[~@]/)[0];
 const SIZES=['S','M','L'],sizes=i=>SIZES.filter(z=>i.sizes?.[z]>0),size=(k,i)=>sizes(i).includes(sel[k]?.Ukuran)?sel[k].Ukuran:sizes(i)[0]||'';
@@ -201,16 +174,16 @@ return `<article class="card${n?' picked':''}" data-n="${esc(i.name.toLowerCase(
 const chips=(k,g,label,v,now)=>`<div class="opts" role="group" aria-label="${g}"><span>${label}</span>${v.map(o=>btn('opt',o,`data-k="${k}" data-g="${g}" data-v="${o}" aria-pressed="${now==o}"`)).join('')}</div>`;
 const head=()=>`<div class="head"><span class="logo"><img src="${LOGO}" alt="" width="56" height="56"></span><div><h1>Cafe Nonformal</h1><span class="open">● Buka</span> <small>${esc(ev().name)}</small></div></div>`;
 const todays=()=>orders.filter(o=>day(o.at)==day(Date.now())&&o.status!='batal'&&!o.hapus);
-function kasir(){if(!ks)return `<section class="card pilih" style="max-width:420px;text-align:center">${head()}<h2>HP ini dipakai siapa?</h2><div class="kpilih">${['A','B'].map(x=>btn('ks',`<span class="huruf ib" aria-hidden="true">${x}</span><span class="stub"><b>Kasir ${x}</b><small>Antrian ${x}1, ${x}2, ${x}3</small></span>`,`class="tiket" data-k="${x}"`)).join('')}</div><small>Bisa diganti kapan saja lewat tombol Ganti kasir.</small></section>`;
+function kasir(){if(!ks||!nm)return `<section class="card pilih" style="max-width:420px;text-align:center">${head()}<h2>HP ini dipakai siapa?</h2><label class="field">Nama kamu<input id="nmk" maxlength="20" autocomplete="off" placeholder="Tulis nama, lalu pilih loket" value="${esc(draf)}"></label><div class="kpilih">${['A','B'].map(x=>btn('ks',`<span class="huruf ib" aria-hidden="true">${x}</span><span class="stub"><b>Kasir ${x}</b><small>Antrian ${x}1, ${x}2, ${x}3</small></span>`,`class="tiket" data-k="${x}"`)).join('')}</div><small>Bisa diganti kapan saja lewat tombol Ganti kasir.</small></section>`;
 const it=ev().items,t=total(),lines=Object.entries(cart).filter(([k])=>it[id(k)]),count=lines.reduce((n,l)=>n+l[1],0),m=it[panel];
 const list=Object.entries(it).filter(([,i])=>inCat(i)),found=list.some(([,i])=>i.name.toLowerCase().includes(q));
 return `<div class="top">${head()}
 <input id="q" type="search" aria-label="Cari menu" placeholder="Cari menu" value="${esc(q)}">
 <nav class="chips" aria-label="Kategori">${['Semua',...CATS].map(c=>btn('cat',catIcon(c)+c,`data-k="${c}" aria-pressed="${cat==c}"`)).join('')}</nav></div>
-<div class="row kasirbar"><b>Kasir ${ks}</b>${btn('ks','Ganti kasir','data-k=""')}<details class="more" ${del=='reset'?'open':''}><summary aria-label="Aksi lain">•••</summary>${btn('reset',del=='reset'?'Yakin? Ketuk lagi':'Reset antrian ke 1')}</details></div>
+<div class="row kasirbar"><b>${esc(nm)} · Kasir ${ks}</b>${btn('ks','Ganti kasir','data-k=""')}<details class="more" ${del=='reset'?'open':''}><summary aria-label="Aksi lain">•••</summary>${btn('reset',del=='reset'?'Yakin? Ketuk lagi':'Reset antrian ke 1')}</details></div>
 <div class="pos"><section aria-label="Daftar menu">
 <h2>${cat=='Semua'?'Semua menu':cat}</h2><div class="menu">${list.map(([k,i])=>card(k,i)).join('')}</div><p id="none" ${found?'hidden':''}>${q?'Menu tidak ditemukan.':'Belum ada menu di kategori ini.'}</p>
-<h2>Belum diantar</h2>${orders.filter(open).map(o=>`<div class="row card">Pesanan ${num(o)}${o.cust?' · '+esc(o.cust):''}: <b>${Object.keys(STANDS).some(st=>o['amb_'+st])?'Diambil waiter':isReady(o)?'✓ Siap':'⏳ Disiapkan'}</b> ${btn('print','Cetak',`data-k="${o.id}"`)} ${btn('cancel',del==o.id?'Yakin batalkan?':'Batalkan',`data-k="${o.id}"`)}</div>`).join('')||'<p>Tidak ada.</p>'}</section>
+<h2>Belum diantar</h2>${orders.filter(open).map(o=>`<div class="row card">Pesanan ${num(o)}${o.cust?' · '+esc(o.cust):''}${o.kasirNama?' · Kasir: '+esc(o.kasirNama):''}: <b>${Object.keys(STANDS).some(st=>o['amb_'+st])?'Diambil waiter':isReady(o)?'✓ Siap':'⏳ Disiapkan'}</b> ${btn('print','Cetak',`data-k="${o.id}"`)} ${btn('cancel',del==o.id?'Yakin batalkan?':'Batalkan',`data-k="${o.id}"`)}</div>`).join('')||'<p>Tidak ada.</p>'}</section>
 <aside class="card order${panel=='cart'?' show':''}" id="pesanan" aria-label="Keranjang">${btn('close','Tutup','class="x"')}<h2>Order Menu</h2>${lines.map(([k,n])=>{const v=it[id(k)];return`<div class="line">${pic(v,'thumb')}<div><b>${esc(v.name)}</b><br><small>${esc(opt(k))}</small><br><small>${rp(price(k))} per porsi</small></div><div class="qty">${btn('less','−',`data-k="${k}" aria-label="Kurangi ${esc(v.name)}"`)}<b>${n}</b>${btn('add','+',`data-k="${k}" aria-label="Tambah ${esc(v.name)}" ${v.out?'disabled':''}`)}<span class="price">${rp(n*price(k))}</span></div>${btn('drop','Hapus',`class="del note" data-k="${k}" aria-label="Hapus ${esc(v.name)}"`)}<input class="note" data-note="${k}" aria-label="Catatan ${esc(v.name)}" placeholder="Catatan item" value="${esc(notes[k]||'')}"></div>`}).join('')||'<p>Pilih menu untuk menambah.</p>'}
 <div class="two"><label class="field">Nama pemesan<input data-cust="name" autocomplete="off" value="${esc(cust.name)}"></label><div class="field">Nomor antrian<div class="big">${ks?ks+nextNo():'–'}</div></div></div>
 <label class="field">Catatan tambahan<textarea data-cust="note" rows="2">${esc(cust.note)}</textarea></label>
@@ -247,7 +220,7 @@ function laporan(){if(!buka)return kunci()+tombolKeluar();const l=orders.filter(
 l.forEach(o=>o.items.forEach(i=>sold[i.name]=(sold[i.name]||0)+i.qty));
 const kpi=(icon,t,x,p)=>{const tag=p?'button':'div';return`<${tag} class="card" ${p?`type="button" data-a="hist" data-k="${p}" style="text-align:left"`:''}>${ico(icon)}<div>${t}</div><div class="big">${rp(sum(x))}</div><small>${x.length} transaksi${p?'. Ketuk untuk riwayat':''}</small></${tag}>`};
 return `<div class="row"><label>Tanggal <input type="date" id="date" value="${date}"></label></div><div class="kpi">${kpi('laporan','Total Semua',l)}${kpi('kasir','Tunai',l.filter(o=>o.pay=='Tunai'),'Tunai')}${kpi('guru','QRIS',l.filter(o=>o.pay=='QRIS'),'QRIS')}</div>
-${['Tunai','QRIS'].filter(p=>p==hist).map(p=>{const x=l.filter(o=>o.pay==p);return`${btn('nohist','','class="shade" aria-label="Tutup riwayat"')}<div class="sheet scroll" role="dialog" aria-label="Riwayat ${p}"><h2>Riwayat ${p}</h2>${x.length?`<div class="trx">${x.map(o=>`<article><div class="trx-h"><b>Antrian ${num(o)}</b><small>${new Date(o.at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}${o.cust?' · '+esc(o.cust):''}</small></div><ul>${o.items.map(i=>`<li><b>${i.qty}×</b> ${esc(i.name)}${i.opt?` <small>(${esc(i.opt)})</small>`:''}</li>`).join('')}</ul><div class="trx-h"><span class="price">${rp(o.total)}</span>${btn('print','Cetak',`data-k="${o.id}"`)}</div></article>`).join('')}</div>`:'<p>Belum ada transaksi.</p>'}${btn('nohist','Tutup','class="main"')}</div>`}).join('')}
+${['Tunai','QRIS'].filter(p=>p==hist).map(p=>{const x=l.filter(o=>o.pay==p);return`${btn('nohist','','class="shade" aria-label="Tutup riwayat"')}<div class="sheet scroll" role="dialog" aria-label="Riwayat ${p}"><h2>Riwayat ${p}</h2>${x.length?`<div class="trx">${x.map(o=>`<article><div class="trx-h"><b>Antrian ${num(o)}</b><small>${new Date(o.at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}${o.cust?' · '+esc(o.cust):''}${o.kasirNama?' · Kasir: '+esc(o.kasirNama):''}</small></div><ul>${o.items.map(i=>`<li><b>${i.qty}×</b> ${esc(i.name)}${i.opt?` <small>(${esc(i.opt)})</small>`:''}</li>`).join('')}</ul><div class="trx-h"><span class="price">${rp(o.total)}</span>${btn('print','Cetak',`data-k="${o.id}"`)}</div></article>`).join('')}</div>`:'<p>Belum ada transaksi.</p>'}${btn('nohist','Tutup','class="main"')}</div>`}).join('')}
 <section class="card scroll"><h2>Keuangan per stand</h2><table><thead><tr><th>Stand</th><th>Tunai</th><th>QRIS</th><th>Total</th></tr></thead><tbody>${[['Kopi',true],['Dapur dan lainnya',false]].map(([n,isK])=>{const v=p=>l.filter(o=>!p||o.pay==p).reduce((s,o)=>s+o.items.filter(i=>(i.cat=='Kopi')==isK).reduce((a,i)=>a+i.price*i.qty,0),0);return`<tr><td>${n}</td><td>${rp(v('Tunai'))}</td><td>${rp(v('QRIS'))}</td><td><b>${rp(v())}</b></td></tr>`}).join('')}</tbody></table></section>
 ${terlaris(l)}<p>Yang dihapus hanya pesanan tanggal ini yang sudah diantar atau dibatalkan.</p>${btn('wipe',del=='wipe'?'Yakin hapus? Ketuk lagi':'Hapus laporan tanggal ini')}`}
 let edit='',hist='';
@@ -287,7 +260,7 @@ if(a=='reset'){if(del!='reset')del='reset';else{del=null;if(orders.some(x=>open(
 if(a=='wipe'){if(del=='wipe'){del=null;const x=orders.filter(o=>day(o.at)==date&&!o.hapus&&(o.status=='diantar'||o.status=='batal'));let ok=true;for(const r of x)ok=await save(db.doc('orders/'+r.id).update({hapus:true}))&&ok;if(ok)say(x.length?'Laporan dihapus':'Tidak ada yang bisa dihapus')}else del='wipe'}
 if(a=='view'){if(view!=k)scrollTo(0,0);view=k;if(k=='dapur'||k=='kopi'||k=='waiter'){audio=audio||new AudioContext();audio.resume();beep();navigator.wakeLock?.request('screen').catch(()=>{})}}
 if(a=='cat'){cat=k;scrollTo(0,0)}
-if(a=='ks'){ks=k;try{localStorage.setItem('kasir',k)}catch{}}
+if(a=='ks'){const n=($('#nmk')?.value||'').trim();if(!n){say('Isi nama kasir dulu');$('#nmk')?.focus();return}nm=n;draf='';ks=k;try{localStorage.setItem('kasir',k);sessionStorage.setItem('namaKasir',n)}catch{}}
 if(a=='view'||a=='close')panel='';
 if(a=='open'||a=='cart')panel=a=='cart'?a:k;
 if(a=='minus'){const c=Object.keys(cart).filter(c=>id(c)==k).pop();if(c&&!--cart[c])delete cart[c]}
@@ -299,7 +272,7 @@ if(a=='less'&&!--cart[k])delete cart[k];
 if(a=='pay'){pay=k;qr=k=='QRIS'}
 if(a=='noqr'||a=='view'||a=='send')qr=false;if(a=='cash')cash=+k;
 if(a=='send'&&ready()){busy=1;render();const items=Object.entries(cart).filter(([k])=>ev().items[id(k)]).map(([k,qty])=>{const i=ev().items[id(k)];return{opt:[opt(k),notes[k]].filter(Boolean).join(', '),name:i.name,cat:i.cat||'Lainnya',price:price(k),photo:i.photo||'',qty}});
- const order={kasir:ks,no:nextNo(),items,total:total(),pay,status:'baru',at:Date.now(),event:ev().name,cust:cust.name.trim(),note:cust.note.trim(),cash:pay=='Tunai'?cash:0};
+ const order={kasir:ks,kasirNama:nm,no:nextNo(),items,total:total(),pay,status:'baru',at:Date.now(),event:ev().name,cust:cust.name.trim(),note:cust.note.trim(),cash:pay=='Tunai'?cash:0};
  if(await save(db.doc('orders/'+orderId).set(order),'Terkirim ke dapur')){if(auto())printReceipt(order);cart={};pay='';cash=0;orderId=uid();panel='';cust.name=cust.note='';for(const n in notes)delete notes[n]}else say('BELUM TERKIRIM. Coba lagi atau sampaikan langsung ke dapur.');busy=0}
 if(a=='print'){const x=orders.find(x=>x.id==k);if(x)printReceipt(x)}
 if(a=='logout'){logout();return}
@@ -506,4 +479,5 @@ render=function(){base.apply(this,arguments);if(!go)return;go=false;
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)[...document.getElementById('app').children].forEach(enter)};
 })();
 </script>
+<script>(()=>{const base=render;render=function(){const f=document.activeElement?.id=='nmk';base.apply(this,arguments);if(f){const i=document.getElementById('nmk');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}}})();</script>
 </body></html>
